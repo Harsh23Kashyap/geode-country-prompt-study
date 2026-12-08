@@ -1,0 +1,19 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T06:11:26+0530",
+ "files": {
+  "PROTOCOL.md": "5ea60366f48de96be4210a75be2a5c72fedb4476059e08b32209d42676ee5e5e",
+  "data/dev_slice.txt": "4283a99c04178af3f2942467aa17fde7331c032124569fe01f82f8a1dde79550",
+  "data/geode/index.csv": "b70a97f82264a7d015b39ba0e3454aed63e9b94b00f3b06952d761a5d1b7aae5",
+  "data/zip_index.json": "650e9c26c15f614feea4d07f20b45f764eca745a9a0fa854e585a600c5f0b1e5",
+  "environment/pyproject.toml": "654c9dd149dd4c063477cd774e153a72709a24a76a904a1304da2ad13a18ffd3",
+  "environment/uv.lock": "8c2ebe0acef28ca605e7fa8af5c6605d4d39f0129af00bc143bd70caee349fd6",
+  "environment/weights.sha256": "a1c7c4c4dc3e56c3169c6c884aa3421f97b02de5739a5a9b52dd3699a60e8a74",
+  "scripts/power.py": "8e7811c40979ac687a37e36a770e3af4ded1fa3c8e61b2fb830e93fd4c9557c8",
+  "scripts/run_cohort.py": "0f5b7429ad6cc86b2623fa2ab1c48116666355134bd4634c70f8b8b1efa5fb2e",
+  "scripts/zip_fetch.py": "62835e275f559787b82db5ba943093586eb4cbf7a9bd87619900bfdb12700f33",
+  "scripts/zip_index.py": "f4da33ad71a2f56769222712b01d50784ddd047da6678c5fb276f945f20952bf",
+  "src/geode_clip.py": "a9f916718ba722fb5afa2d2ed538929d5e4eb171788fffaf6dbf2f2793c22877",
+  "tests/test_geode_clip.py": "ebe74d3397bf67990b41222316aecc178eb172b0be96b40114ca4321179aabb5"
+ }
+}

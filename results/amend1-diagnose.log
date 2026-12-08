@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "./scripts/amend1/diagnose_fetch.py", line 26, in <module>
+    raw = zip_fetch.fetch(start, start + e["csize"] - 1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./scripts/zip_fetch.py", line 15, in fetch
+    return f.read()
+           ^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/http/client.py", line 500, in read
+    s = self._safe_read(self.length)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/http/client.py", line 652, in _safe_read
+    raise IncompleteRead(data, amt - len(data))
+http.client.IncompleteRead: IncompleteRead(458752 bytes read, 249402 more expected)

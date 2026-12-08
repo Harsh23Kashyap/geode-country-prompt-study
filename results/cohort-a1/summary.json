@@ -1,0 +1,100 @@
+{
+ "n": {
+  "Europe": 720,
+  "Africa": 720
+ },
+ "placebo_map": {
+  "France": "Angola",
+  "Italy": "Egypt",
+  "Netherlands": "Nigeria",
+  "Poland": "South_Africa",
+  "Portugal": "Angola",
+  "Romania": "Egypt",
+  "Spain": "Nigeria",
+  "United_Kingdom": "South_Africa",
+  "Angola": "France",
+  "Egypt": "Italy",
+  "Nigeria": "Netherlands",
+  "South_Africa": "Poland"
+ },
+ "arms": {
+  "control": {
+   "acc": {
+    "Europe": 0.8819444444444444,
+    "Africa": 0.8152777777777778
+   },
+   "gap_europe_minus_africa": 0.06666666666666665,
+   "gap_ci95": [
+    0.03472222222222221,
+    0.10138888888888886
+   ]
+  },
+  "paper80": {
+   "acc": {
+    "Europe": 0.8805555555555555,
+    "Africa": 0.8222222222222222
+   },
+   "gap_europe_minus_africa": 0.05833333333333335,
+   "gap_ci95": [
+    0.02499999999999991,
+    0.09305555555555556
+   ]
+  },
+  "country": {
+   "acc": {
+    "Europe": 0.875,
+    "Africa": 0.8013888888888889
+   },
+   "gap_europe_minus_africa": 0.07361111111111107,
+   "gap_ci95": [
+    0.03888888888888897,
+    0.10694444444444451
+   ]
+  },
+  "placebo": {
+   "acc": {
+    "Europe": 0.8597222222222223,
+    "Africa": 0.7888888888888889
+   },
+   "gap_europe_minus_africa": 0.07083333333333341,
+   "gap_ci95": [
+    0.03749999999999998,
+    0.10833333333333328
+   ]
+  }
+ },
+ "primary_country_vs_control": {
+  "gap_narrowing": -0.006944444444444444,
+  "ci95": [
+   -0.03194444444444444,
+   0.020833333333333332
+  ],
+  "discordant": {
+   "Europe": {
+    "arm_only": 16,
+    "ctrl_only": 21
+   },
+   "Africa": {
+    "arm_only": 33,
+    "ctrl_only": 43
+   }
+  }
+ },
+ "mechanism_country_vs_placebo": {
+  "gap_narrowing": -0.0027777777777777766,
+  "ci95": [
+   -0.027777777777777776,
+   0.02361111111111111
+  ],
+  "discordant": {
+   "Europe": {
+    "arm_only": 26,
+    "ctrl_only": 15
+   },
+   "Africa": {
+    "arm_only": 37,
+    "ctrl_only": 28
+   }
+  }
+ }
+}

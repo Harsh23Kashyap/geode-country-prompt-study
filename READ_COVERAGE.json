@@ -1,0 +1,66 @@
+{
+ "paper": {
+  "title": "GeoDE: a Geographically Diverse Evaluation Dataset for Object Recognition",
+  "version": "arXiv 2301.02560v4 (11 Sep 2025)",
+  "url": "https://arxiv.org/abs/2301.02560",
+  "pdf_sha256": "3d0a5367f9f4019a1b9fbaf0e787f009eac7e4052995c9c542c39627704ba744"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (page 1)",
+  "3 Selecting object classes and regions, Tables 2 and 3 (page 4)",
+  "6 GeoDE as an evaluation dataset (pages 6 to 7)",
+  "Table 4 per-class CLIP accuracy (page 7)",
+  "Figure 8 left and right, inspected as image (page 8)",
+  "7.1 Training with GeoDE results and 7.2 cost tradeoff, read for stated drawbacks (page 8)",
+  "8 Conclusion (page 9)",
+  "Supplementary Table 7 per-country CLIP accuracy (page 36)"
+ ],
+ "pages_total": 36,
+ "pages_read": 7,
+ "pages_skimmed": 29,
+ "figures_total": 28,
+ "figures_inspected": [
+  "Figure 8 (page 8, rendered at 70 dpi)",
+  "Table 4 (page 7, text extraction)",
+  "Table 7 (page 36, text extraction)",
+  "Figure 6 caption (page 7)"
+ ],
+ "code": {
+  "repo": "https://github.com/princetonvisualai/geode_dataset",
+  "commit": "341b7a60ee185d9fc8a47c27e3d67e276b9e45c8",
+  "license": "none (no LICENSE file)",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 20
+   },
+   {
+    "path": "get_scores.py",
+    "lines": 60
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "training/",
+   "reason": "training experiments (Sec. 7), not the reproduced result"
+  },
+  {
+   "path": "tag_selection/",
+   "reason": "class selection heuristics, not reproduced"
+  },
+  {
+   "path": "GeoDE_GeoYFCC_comparison.ipynb",
+   "reason": "Sec. 5 dataset comparison, not reproduced"
+  }
+ ],
+ "open_questions": [
+  "Exact prompt set: the paper says only 'the zero-shot recognition setup of [26]'; single template or the 80-template ImageNet ensemble is unstated",
+  "Which preprocessing (resize and center crop) the CLIP run used",
+  "Whether reported region accuracy is image-weighted or averaged over objects",
+  "Name and columns of the metadata file inside the official zip"
+ ],
+ "figures_note": "28 numbered figures and 8 numbered tables in the arXiv v4 PDF; only those of the reproduced result were inspected"
+}

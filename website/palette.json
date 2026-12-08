@@ -1,0 +1,88 @@
+{
+ "pairs": [
+  {
+   "name": "ink on paper",
+   "fg": "#2a2722",
+   "bg": "#faf8f2",
+   "kind": "text"
+  },
+  {
+   "name": "muted on paper",
+   "fg": "#5c574d",
+   "bg": "#faf8f2",
+   "kind": "text"
+  },
+  {
+   "name": "Europe on paper",
+   "fg": "#3f6c8f",
+   "bg": "#faf8f2",
+   "kind": "text"
+  },
+  {
+   "name": "Africa on paper",
+   "fg": "#a33a2a",
+   "bg": "#faf8f2",
+   "kind": "text"
+  },
+  {
+   "name": "accent on paper",
+   "fg": "#8c6b00",
+   "bg": "#faf8f2",
+   "kind": "text"
+  },
+  {
+   "name": "paper on accent",
+   "fg": "#faf8f2",
+   "bg": "#6e5400",
+   "kind": "text"
+  },
+  {
+   "name": "rule on paper",
+   "fg": "#8a8475",
+   "bg": "#faf8f2",
+   "kind": "ui"
+  },
+  {
+   "name": "ink on ground",
+   "fg": "#ece8de",
+   "bg": "#1c1b18",
+   "kind": "text"
+  },
+  {
+   "name": "muted on ground",
+   "fg": "#b3ac9c",
+   "bg": "#1c1b18",
+   "kind": "text"
+  },
+  {
+   "name": "Europe on ground",
+   "fg": "#8fb6d4",
+   "bg": "#1c1b18",
+   "kind": "text"
+  },
+  {
+   "name": "Africa on ground",
+   "fg": "#e58f7f",
+   "bg": "#1c1b18",
+   "kind": "text"
+  },
+  {
+   "name": "accent on ground",
+   "fg": "#d9b44a",
+   "bg": "#1c1b18",
+   "kind": "text"
+  },
+  {
+   "name": "ground on accent",
+   "fg": "#1c1b18",
+   "bg": "#d9b44a",
+   "kind": "text"
+  },
+  {
+   "name": "rule on ground",
+   "fg": "#8a8475",
+   "bg": "#1c1b18",
+   "kind": "ui"
+  }
+ ]
+}

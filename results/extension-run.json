@@ -1,0 +1,19 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/amend1/run_cohort_a1.py",
+ "started": "2026-12-02T01:50:19Z",
+ "finished": "2026-12-02T02:24:32Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/cohort-a1/summary.json",
+  "results/cohort-a1/per_image.json",
+  "results/cohort-a1/image_features.npy",
+  "results/cohort-a1/progress.jsonl",
+  "results/cohort-a1/retries.jsonl",
+  "results/cohort-a1/receipt.json.gz",
+  "results/cohort/receipt.json.gz",
+  "results/cohort/progress.jsonl"
+ ],
+ "receipts": 2,
+ "notes": "First sealed run results/cohort failed (exit 1, zlib error after 51 of 1440 images) and is kept; AMENDMENT-1.md adds fetch retries only. started and finished include the heavy-queue wait; the receipt times the worker at 1536.6 s. 599 retries over 193 of 1440 members, none past attempt 4."
+}

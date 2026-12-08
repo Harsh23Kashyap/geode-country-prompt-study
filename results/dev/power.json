@@ -1,0 +1,28 @@
+{
+ "assumptions": {
+  "p_europe": 0.858,
+  "p_africa": 0.787,
+  "deff": 1.5,
+  "discordance": 0.15,
+  "half_width_floor": 0.05,
+  "power_floor": 0.8
+ },
+ "dev_slice_1_per_cell": {
+  "per_cell": 1,
+  "n_per_region": 40,
+  "se_gap": 0.10418739127168893,
+  "power_ordering": 0.10053032357923647,
+  "se_change": 0.10606601717798213,
+  "half_width_change": 0.20788939366884496,
+  "mde_change_80pct": 0.29698484809834996
+ },
+ "chosen": {
+  "per_cell": 18,
+  "n_per_region": 720,
+  "se_gap": 0.024557203627449117,
+  "power_ordering": 0.8241271826277496,
+  "se_change": 0.024999999999999998,
+  "half_width_change": 0.048999999999999995,
+  "mde_change_80pct": 0.06999999999999999
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "validator": "validate/validate_cohort.py",
+ "inputs": {
+  "results/cohort-a1/per_image.json": "a5985ed07c0fbe3930b2017bef382d987cc5dffcdf2c595610b30fbc546ed5dc",
+  "results/cohort-a1/summary.json": "5911d0e9ce46c3e6e9368693336b6652facd18864c6657022e4b7e8ef25c9da2",
+  "results/cohort-a1/image_features.npy": "cbc7e494ae71cda7cf3b5da7f21904b3d6ef7f6ca6ac5a65124e4f05f3f2b11a"
+ },
+ "references": {
+  "data/geode/index.csv": "b70a97f82264a7d015b39ba0e3454aed63e9b94b00f3b06952d761a5d1b7aae5",
+  "data/dev_slice.txt": "4283a99c04178af3f2942467aa17fde7331c032124569fe01f82f8a1dde79550",
+  "PROTOCOL.md": "5ea60366f48de96be4210a75be2a5c72fedb4476059e08b32209d42676ee5e5e"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "n_images",
+   "ok": true,
+   "detail": "1440 of 1440"
+  },
+  {
+   "name": "membership_and_order",
+   "ok": true,
+   "detail": "per_image order equals the PROTOCOL cohort rule (Random(2023), 18 per cell, dev slice removed)"
+  },
+  {
+   "name": "unique_files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256_format_unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "region_country_from_path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "features_rows",
+   "ok": true,
+   "detail": "(1440, 512)"
+  },
+  {
+   "name": "correct_equals_pred_matches_label",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "placebo_map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_Europe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_Africa",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "acc_control_Europe",
+   "ok": true,
+   "detail": "0.881944 vs 0.881944"
+  },
+  {
+   "name": "acc_control_Africa",
+   "ok": true,
+   "detail": "0.815278 vs 0.815278"
+  },
+  {
+   "name": "gap_control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "acc_paper80_Europe",
+   "ok": true,
+   "detail": "0.880556 vs 0.880556"
+  },
+  {
+   "name": "acc_paper80_Africa",
+   "ok": true,
+   "detail": "0.822222 vs 0.822222"
+  },
+  {
+   "name": "gap_paper80",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "acc_country_Europe",
+   "ok": true,
+   "detail": "0.875000 vs 0.875000"
+  },
+  {
+   "name": "acc_country_Africa",
+   "ok": true,
+   "detail": "0.801389 vs 0.801389"
+  },
+  {
+   "name": "gap_country",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "acc_placebo_Europe",
+   "ok": true,
+   "detail": "0.859722 vs 0.859722"
+  },
+  {
+   "name": "acc_placebo_Africa",
+   "ok": true,
+   "detail": "0.788889 vs 0.788889"
+  },
+  {
+   "name": "gap_placebo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_country_vs_control_point",
+   "ok": true,
+   "detail": "-0.006944 vs -0.006944"
+  },
+  {
+   "name": "primary_country_vs_control_discordant_Europe",
+   "ok": true,
+   "detail": "16/21"
+  },
+  {
+   "name": "primary_country_vs_control_discordant_Africa",
+   "ok": true,
+   "detail": "33/43"
+  },
+  {
+   "name": "primary_country_vs_control_ci_contains_point",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism_country_vs_placebo_point",
+   "ok": true,
+   "detail": "-0.002778 vs -0.002778"
+  },
+  {
+   "name": "mechanism_country_vs_placebo_discordant_Europe",
+   "ok": true,
+   "detail": "26/15"
+  },
+  {
+   "name": "mechanism_country_vs_placebo_discordant_Africa",
+   "ok": true,
+   "detail": "37/28"
+  },
+  {
+   "name": "mechanism_country_vs_placebo_ci_contains_point",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_country_vs_control_ci_independent_bootstrap",
+   "ok": true,
+   "detail": "reported -0.0319..0.0208, independent -0.0333..0.0222, tol 0.01"
+  },
+  {
+   "name": "mechanism_country_vs_placebo_ci_independent_bootstrap",
+   "ok": true,
+   "detail": "reported -0.0278..0.0236, independent -0.0278..0.0250, tol 0.01"
+  },
+  {
+   "name": "verdict_tie_rule",
+   "ok": true,
+   "detail": "discordant floor met, CI inside +/-5 points, target of 3 points missed: tie"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two images",
+   "rejected": true
+  },
+  {
+   "name": "change primary score by 1 point",
+   "rejected": true
+  },
+  {
+   "name": "change control Africa accuracy by one image",
+   "rejected": true
+  },
+  {
+   "name": "membership change (swap in a non-cohort image)",
+   "rejected": true
+  },
+  {
+   "name": "label flip on one Africa image",
+   "rejected": true
+  },
+  {
+   "name": "flip one correctness bit",
+   "rejected": true
+  },
+  {
+   "name": "duplicate an image hash",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.00694444444444442,
+  "primary_ci95_independent": [
+   -0.03333333333333333,
+   0.02222222222222222
+  ],
+  "mechanism_narrowing": -0.002777777777777657,
+  "mechanism_ci95_independent": [
+   -0.02777777777777778,
+   0.024999999999999994
+  ],
+  "acc": {
+   "control": {
+    "Europe": 0.8819444444444444,
+    "Africa": 0.8152777777777778
+   },
+   "paper80": {
+    "Europe": 0.8805555555555555,
+    "Africa": 0.8222222222222222
+   },
+   "country": {
+    "Europe": 0.875,
+    "Africa": 0.8013888888888889
+   },
+   "placebo": {
+    "Europe": 0.8597222222222223,
+    "Africa": 0.7888888888888889
+   }
+  },
+  "correct_counts": {
+   "control": {
+    "Europe": 635,
+    "Africa": 587
+   },
+   "paper80": {
+    "Europe": 634,
+    "Africa": 592
+   },
+   "country": {
+    "Europe": 630,
+    "Africa": 577
+   },
+   "placebo": {
+    "Europe": 619,
+    "Africa": 568
+   }
+  }
+ },
+ "not_checked": [
+  "image sha256 against image bytes (images are not stored)",
+  "image features against images (needs the 1.57 GB re-fetch)"
+ ]
+}

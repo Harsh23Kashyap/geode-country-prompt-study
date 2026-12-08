@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does naming the country close CLIP's gap on GeoDE?</title>
+  <meta name="description" content="A check of whether adding a photo's country to a CLIP prompt narrows the Europe to Africa accuracy gap measured on GeoDE.">
+  <script type="module" crossorigin src="/geode-country-prompt-study/assets/main-CdXif1P_.js"></script>
+  <link rel="stylesheet" crossorigin href="/geode-country-prompt-study/assets/main-C1178JDb.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Field sheet: CLIP zero-shot on GeoDE, Europe and Africa</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file with the per-photo predictions did not arrive or was not readable.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-q">
+          <h1 id="q">Does writing the photo's country into a CLIP prompt close the gap between Europe and Africa?</h1>
+          <p>GeoDE is a set of everyday objects photographed by people in six regions. Its authors found that CLIP ViT-B/32 recognises these objects more often in photos from Europe than in photos from Africa. We asked whether telling the model where the photo was taken helps.</p>
+          <p><a class="action" href="#sheet">Open the photo sheet</a></p>
+        </div>
+        <div class="lead-entries">
+          <div class="entry">
+            <h2>What the paper reported</h2>
+            <p>Zero-shot accuracy of 85.8% on Europe and 78.7% on Africa (arXiv 2301.02560 v4, Fig. 8 left).</p>
+          </div>
+          <div class="entry">
+            <h2>Our run, generic prompt</h2>
+            <p>88.2% in Europe (635 of 720) and 81.5% in Africa (587 of 720): a gap of 6.67 points against the paper's 7.1.</p>
+          </div>
+          <div class="entry entry-key">
+            <h2>Our run, adding the true country</h2>
+            <p>The gap narrowed by -0.69 points (95% CI -3.19 to +2.08) on 1,440 photos. By the rule we fixed in advance this is a tie: naming the country did not narrow the gap.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chart-h">
+        <h2 id="chart-h">Accuracy by prompt on our 1,440 photos, Europe and Africa</h2>
+        <p class="note">Each row is one prompt setting run on the same 720 Europe and 720 Africa photos. The last row is the paper's reported result for its full six-region set, shown for reference; we did not measure it.</p>
+        <div class="chart-controls">
+          <button id="play" type="button">Step through the prompts</button>
+          <button id="pause" type="button">Pause</button>
+          <button id="reset" type="button">Show all rows</button>
+          <span id="playstate" class="playstate">all rows shown</span>
+        </div>
+        <div class="chart scroll-region" role="region" aria-label="Chart, scrolls sideways on narrow screens" tabindex="0">
+          <div id="chart" role="img" aria-label="Generic prompt: Europe 88.2%, Africa 81.5%. With true country: Europe 87.5%, Africa 80.1%. With a wrong-region country: Europe 86.0%, Africa 78.9%. With the 80 templates: Europe 88.1%, Africa 82.2%. Paper, reported: Europe 85.8%, Africa 78.7%."></div>
+        </div>
+      </section>
+
+      <section id="sheet" aria-labelledby="sheet-h">
+        <h2 id="sheet-h">Photo sheet: our predictions for each photo in the cohort</h2>
+        <p class="note">Pick an object. Each tile is one photo from our run, split into four bands, one per prompt. A filled band means that prompt named the object correctly; a hollow band with a slash means it named something else. Select a tile to see what each prompt predicted, pin up to two photos to compare them, and export the comparison.</p>
+        <div class="sheet-controls">
+          <label for="object">Object</label>
+          <select id="object"></select>
+          <label class="check"><input type="checkbox" id="disagree"> Only photos where the prompts disagree</label>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="band on"></i> right</span><span><i class="band off"></i> wrong</span>
+          <span>bands, top to bottom: generic, true country, wrong-region country, 80 templates</span>
+        </div>
+        <div class="sheet-grid">
+          <div>
+            <h3 class="region-h eu">Europe photos</h3>
+            <div id="tiles-europe" class="tiles" role="list"></div>
+          </div>
+          <div>
+            <h3 class="region-h af">Africa photos</h3>
+            <div id="tiles-africa" class="tiles" role="list"></div>
+          </div>
+        </div>
+        <div class="evidence-wrap">
+          <div id="evidence" class="evidence" aria-live="polite">
+            <p class="muted">Select a tile to see its evidence.</p>
+          </div>
+          <div class="compare">
+            <h3>Pinned for comparison</h3>
+            <div id="compare" class="compare-body"><p class="muted">Nothing pinned yet.</p></div>
+            <button id="export" type="button" disabled>Export the comparison</button>
+            <p class="muted small">The file names each photo by its GeoDE path and image hash, lists every prompt's prediction, and carries the data hash so tools/check_export.py can check it against this page's data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">The paper and our work, in detail</h2>
+        <details>
+          <summary>The paper: what it set out to do</summary>
+          <p>GeoDE (arXiv 2301.02560 v4) collects photos of 40 everyday objects by paying people in six world regions to take them, instead of scraping the web. The aim is an evaluation set where every object is shown in every region, so a model's accuracy can be compared across regions on the same objects. In Fig. 8 left the authors report CLIP ViT-B/32 zero-shot accuracy of 85.8% on Europe and 78.7% on Africa.</p>
+        </details>
+        <details>
+          <summary>The paper's method in plain terms</summary>
+          <p>CLIP scores a photo against a short sentence for each object name, such as "a photo of a bicycle", and picks the best match. No training on GeoDE is involved. Accuracy is the share of photos whose best match is the true object.</p>
+        </details>
+        <details>
+          <summary>What we reproduced, and how close we came</summary>
+          <p>We drew 720 Europe and 720 Africa photos from the official CC BY release, 18 per object per region across 40 objects, and ran CLIP ViT-B/32 with the OpenAI weights. With the 80 OpenAI ImageNet templates, the paper's setting, accuracy was 88.1% in Europe (634 of 720) and 82.2% in Africa (592 of 720), a gap of 5.83 points (CI 2.50 to 9.31). Europe ranks above Africa as in the paper. Our absolute accuracies are higher than the paper's 85.8% and 78.7%; our sample is a balanced draw from two regions, which is a different setup from the paper's full set, so the figures are not directly comparable.</p>
+        </details>
+        <details>
+          <summary>Our extension: the country prompt and its result</summary>
+          <p>We added the photo's true country to one template: "a photo of a {object} in {country}." The generic control was the same template without the country. The target, fixed before the run, was a narrowing of at least 3 points with an interval excluding 0, and the tie margin was plus or minus 5 points.</p>
+          <p>With the country, accuracy was 87.5% in Europe (630 of 720) and 80.1% in Africa (577 of 720), a gap of 7.36 points (CI 3.89 to 10.69). The narrowing was -0.69 points (95% CI -3.19 to +2.08). Discordant photos between the two prompts: Europe 37, Africa 76, above a floor of 20 per region.</p>
+          <p>As a mechanism check we swapped in a country from the other region. True country against this placebo narrowed the gap by -0.28 points (CI -2.78 to +2.36); placebo accuracy was 86.0% in Europe (619 of 720) and 78.9% in Africa (568 of 720).</p>
+        </details>
+        <details>
+          <summary>What the photo sheet does</summary>
+          <p>The sheet shows every photo in our cohort with the four prompts' predictions from the saved run. It does not run CLIP in the browser. The export lists the pinned photos and their predictions with the data hash and claim ids, and the bundled checker confirms each entry matches the saved data.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>The first run stopped after 55.5 seconds at 51 of 1,440 photos on a corrupt download. An amendment changed only the download step: up to 6 retries with the CRC32 check kept. The amended run finished after 1,536.6 seconds with 599 retries over 193 photos, none past attempt 4.</p>
+          <p>The precision floor was relaxed from 3 to 5 points before the run, because a 3-point half-width would need about 1,920 photos per region. An effect smaller than about 5 points is not ruled out. The results hold for one model, two regions, the 40 objects and one country template.</p>
+          <p>Not run: the paper-faithful dev baseline, a full re-download and re-encode rerun (about 25 minutes), and the other four GeoDE regions.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>A separate validator, sharing no code with the run, reproduced the primary and mechanism numbers exactly, matched the bootstrap intervals within 0.01 points, and rejected 7 of 7 planted corruptions. A clean rerun from the saved image features gave identical predictions for all four prompts on all 1,440 photos.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li><a href="https://arxiv.org/abs/2301.02560">GeoDE paper, arXiv 2301.02560</a>, version 4.</li>
+            <li><a href="https://visualai.princeton.edu/geode/">GeoDE site</a>: the project page; the data is released under CC BY 4.0. Photos are not shown here; tiles are drawn from saved predictions.</li>
+            <li>CLIP ViT-B/32 OpenAI weights through open_clip; the original CLIP release is MIT licensed.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of GeoDE: a Geographically Diverse Evaluation Dataset for Object Recognition; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/geode-country-prompt-study">Source and supplied research evidence</a></p></body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "slug": "geode-country-prompt-study",
+ "institution": "Boston University",
+ "area": "computer vision: geographic fairness of zero-shot recognition",
+ "accent": "#8c6b00",
+ "type_pairing": "Avenir Next Condensed headings and labels / Iowan Old Style text / Menlo object names",
+ "archetype": "field collection sheet split: question, the paper's result and ours, then the photo sheet",
+ "signature": "photo sheet: 36 tiles per object, each split into four prompt bands, filled when that prompt was right"
+}

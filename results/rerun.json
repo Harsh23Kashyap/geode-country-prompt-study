@@ -1,0 +1,34 @@
+{
+ "label": "clean rerun",
+ "scope": "feature-level: all text prototypes, all four arms' predictions and the summary recomputed in a fresh process from the saved image features; image fetch and image encoding not repeated",
+ "environment": "same locked environment/.venv (no new build), python -B, PYTHONDONTWRITEBYTECODE=1, run through prt heavy, new directory results/rerun-features",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/rerun_from_features.py ./results/rerun-features"
+ ],
+ "exit_code": 0,
+ "seconds_wall": 37.9,
+ "compared": [
+  "per_image[*].file",
+  "per_image[*].region",
+  "per_image[*].object",
+  "per_image[*].country",
+  "per_image[*].sha256",
+  "per_image[*].pred.{control,paper80,country,placebo}",
+  "per_image[*].correct.{control,paper80,country,placebo}",
+  "summary.json (every field, including bootstrap CIs)"
+ ],
+ "excluded_fields": [
+  "timings",
+  "image_features.npy (reused as input, not regenerated)"
+ ],
+ "tolerances": {
+  "rule": "PROTOCOL.md Rerun tolerance: identical per-image predictions for every arm",
+  "applied": "exact equality"
+ },
+ "matched": true,
+ "differences": [],
+ "n_images": 1440,
+ "unrun": [
+  "full image re-fetch and re-encode into a new run directory (about 25 minutes of transfer); run_cohort_a1.py has no rerun-directory option, so this needs a small wrapper calling run_cohort_a1.main(<new dir>)"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["geode-country-prompt-prefs"],
+  "steps": [
+    {"name": "choose the bicycle object", "actions": [{"select": ["#object", "bicycle"]}], "expect": [{"visible": "#tiles-africa .tile"}]},
+    {"name": "only disagreeing photos", "actions": [{"click": "#disagree"}], "expect": [{"visible": "#tiles-europe [role=listitem]"}]},
+    {"name": "select a photo", "actions": [{"click": "#disagree"}, {"click": "#tiles-africa .tile >> nth=0"}], "expect": [{"text": ["#evidence", "photographed in"]}, {"text": ["#evidence", "With true country"]}]},
+    {"name": "pin and compare", "actions": [{"click": "#pin"}, {"click": "#tiles-europe .tile >> nth=0"}, {"click": "#pin"}], "expect": [{"count": ["#compare-list > li", 4]}, {"text": ["#compare", "Africa|in"]}]},
+    {"name": "open the extension details", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "#tiles-africa .tile >> nth=0"}, {"click": "#pin"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}
