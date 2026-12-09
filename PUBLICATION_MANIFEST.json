@@ -100,5 +100,5 @@
   "website/src/site.css": "ae64da5ccefcad781d6c3ae180614760403ce47353f484782e8b3dfa58449abb",
   "website/tools/check_export.py": "7e8dede639e6ff37d35990268b379fd1849bb933f85bb0897641b4a81bb37b63",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
-  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb"
+  "website/vite.config.ts": "1b9b45f1d4f34b01959aae1a3e6251ccc27cda4a31690a8ec45362c7630859c9"
 }
