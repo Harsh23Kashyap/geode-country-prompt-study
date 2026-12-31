@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Does naming the country close CLIP's gap on GeoDE?</title>
   <meta name="description" content="A check of whether adding a photo's country to a CLIP prompt narrows the Europe to Africa accuracy gap measured on GeoDE.">
@@ -18,13 +17,13 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The file with the per-photo predictions did not arrive or was not readable.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app">
       <section class="lead" aria-labelledby="q">
         <div class="lead-q">
-          <h1 id="q">Does writing the photo's country into a CLIP prompt close the gap between Europe and Africa?</h1>
+          <h1 id="q">Does naming the country in a CLIP prompt narrow the accuracy gap?</h1>
           <p>GeoDE is a set of everyday objects photographed by people in six regions. Its authors found that CLIP ViT-B/32 recognises these objects more often in photos from Europe than in photos from Africa. We asked whether telling the model where the photo was taken helps.</p>
           <p><a class="action" href="#sheet">Open the photo sheet</a></p>
         </div>
@@ -143,5 +142,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of GeoDE: a Geographically Diverse Evaluation Dataset for Object Recognition; not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/geode-country-prompt-study">Source and supplied research evidence</a></p></body>
+</body>
 </html>

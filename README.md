@@ -1,5 +1,8 @@
 # Naming the country in a CLIP prompt on GeoDE
 
+[Open the study and case explorer](https://harsh23kashyap.github.io/geode-country-prompt-study/)
+
+
 An independent study built on the GeoDE paper (arXiv 2301.02560 v4). It asks whether adding a photo's true country to the text prompt narrows CLIP ViT-B/32's zero-shot accuracy gap between Europe and Africa, and checks any narrowing against a wrong-region country placebo.
 
 ## Finding
