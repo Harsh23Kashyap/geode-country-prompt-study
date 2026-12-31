@@ -57,7 +57,7 @@ CLIP ViT-B/32 with the OpenAI weights only; Europe and Africa only; the 40 GeoDE
 
 Our code is MIT (LICENSE). GeoDE is CC BY 4.0 (Ramaswamy, Lin, Zhao, Adcock, van der Maaten, Ghadiyaram and Russakovsky; https://visualai.princeton.edu/geode/). The CLIP weights are the OpenAI release (MIT) through open_clip_torch. The GeoDE code repository has no license, so nothing from it is copied here; the evaluation is a reimplementation. See DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-Written with AI assistance and checked by hand. Not affiliated with or endorsed by the GeoDE authors or their institutions.
+Not affiliated with or endorsed by the GeoDE authors or their institutions.
 
 ## Running the scripts from this repository
 
