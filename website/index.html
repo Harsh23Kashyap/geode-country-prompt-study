@@ -12,7 +12,7 @@
   <header class="masthead">
     <p class="kicker">Field sheet: CLIP zero-shot on GeoDE, Europe and Africa</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
       <p>Couldn’t load the saved results. Check your connection and try again.</p>
@@ -93,11 +93,11 @@
       <section class="disclosures" aria-labelledby="more-h">
         <h2 id="more-h">The paper and our work, in detail</h2>
         <details>
-          <summary>The paper: what it set out to do</summary>
+          <summary>Why GeoDE compares photos across regions</summary>
           <p>GeoDE (arXiv 2301.02560 v4) collects photos of 40 everyday objects by paying people in six world regions to take them, instead of scraping the web. The aim is an evaluation set where every object is shown in every region, so a model's accuracy can be compared across regions on the same objects. In Fig. 8 left the authors report CLIP ViT-B/32 zero-shot accuracy of 85.8% on Europe and 78.7% on Africa.</p>
         </details>
         <details>
-          <summary>The paper's method in plain terms</summary>
+          <summary>How GeoDE measures recognition accuracy</summary>
           <p>CLIP scores a photo against a short sentence for each object name, such as "a photo of a bicycle", and picks the best match. No training on GeoDE is involved. Accuracy is the share of photos whose best match is the true object.</p>
         </details>
         <details>
